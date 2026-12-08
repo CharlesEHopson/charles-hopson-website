@@ -1,29 +1,34 @@
 import { useEffect, useState } from 'react';
 import PersonalPage from './PersonalPage.jsx';
 
-const slides = [
+const slides = [  
   {
     id: 1,
+    label: "Portait photo of me in formal wear.",
+    image: "/images/20261207-220110_Gallery.jpg",
+  }, 
+  {
+    id: 2,
     label: "Team Photo with Advisor and teammates I made an AI Advising chatbot with.",
     image: "/images/Capstone_TigerAI.jpg",
   },
   {
-    id: 2,
+    id: 3,
     label: "Team Photo with teammates I made an AI Advising chatbot with.",
     image: "/images/Capstone_TigerAI0.jpg",
   },  
   {
-    id: 3,
+    id: 4,
     label: "Professional Photo in formal attire. Black suit, red bow tie.",
     image: "/images/20261207-203406_Gallery.png",
   },
   {
-    id: 4,
+    id: 5,
     label: "Artistic Photograph close-up of some leaves under snow and a wire.",
     image: "/images/20161218_Leaf_in_Snow_photo.jpg",
   },  
   {
-    id: 5,
+    id: 6,
     label: "My artist alias Charlie Zetto (or CZ) drawn in a hybrid of different patterns.",
     image: "/images/CharlieZetto_Logo_artwork.jpg",
   },
