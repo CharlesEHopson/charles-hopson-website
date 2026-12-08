@@ -126,10 +126,6 @@ function PhotoSlideshow() {
   return (
     <section className="slideshow-section" aria-labelledby="slideshow-heading">
       <div className="section-heading slideshow-heading-row">
-        <div>
-          <p className="eyebrow">A little introduction</p>
-          <h2 id="slideshow-heading">A few snapshots</h2>
-        </div>
         <span className="slide-count" aria-live="polite">
           {String(activeSlide + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
         </span>
@@ -167,7 +163,6 @@ function PhotoSlideshow() {
           </button>
         </div>
       </div>
-      <p className="slideshow-note">Your photos can replace these placeholders whenever you are ready.</p>
     </section>
   );
 }
@@ -192,18 +187,12 @@ function HomePage() {
     <main id="home" className="page-shell">
       <section className="hero-section">
         <div className="hero-copy">
-          <p className="eyebrow">Personal &amp; professional</p>
-          <h1>Welcome to my<br /><span>corner of the web.</span></h1>
+          <h1>Welcome to me!<br /><span>The one and only.</span></h1>
           <p className="hero-description">
-            A central place to explore my professional background, personal interests,
-            and creative projects.
+            My Professional background, Personal foreground,
+            and my nebulous creative middle-ground lives here. For as long as I keep paying for it.
           </p>
           <a className="text-link" href="#destinations">Explore the site <span aria-hidden="true">↓</span></a>
-        </div>
-        <div className="hero-index" aria-hidden="true">
-          <span className="hero-index-line" />
-          <span>PERSONAL SITE</span>
-          <span className="hero-index-caption">THE HUB</span>
         </div>
       </section>
 
@@ -215,7 +204,6 @@ function HomePage() {
             <p className="eyebrow">Find your way</p>
             <h2 id="destinations-heading">Explore the site</h2>
           </div>
-          <p className="section-intro">Two sides, one place. Choose where you would like to go.</p>
         </div>
 
         <div className="destination-grid">
