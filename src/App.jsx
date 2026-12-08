@@ -196,8 +196,6 @@ function HomePage() {
         </div>
       </section>
 
-      <PhotoSlideshow />
-
       <section id="destinations" className="destinations-section" aria-labelledby="destinations-heading">
         <div className="section-heading destinations-heading">
           <div>
@@ -225,6 +223,8 @@ function HomePage() {
           />
         </div>
       </section>
+
+      <PhotoSlideshow />
     </main>
   );
 }
@@ -459,6 +459,10 @@ export default function App() {
     window.addEventListener('hashchange', updatePage);
     return () => window.removeEventListener('hashchange', updatePage);
   }, []);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+  }, [page]);
 
   useEffect(() => {
     const pageTitles = {

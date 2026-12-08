@@ -51,6 +51,12 @@ const favoriteGroups = [
     note: 'A place for writing ideas and character development.',
   },
   {
+    id: 'music-genres',
+    category: 'Music Genres',
+    items: ['Rock', 'Hip-Hop', 'R&B', 'Jazz', 'Pop', 'Lo-Fi', 'And more'],
+    note: 'A selection of music styles I enjoy, with more genres to add over time.',
+  },
+  {
     id: 'visual-art',
     category: 'Visual Art',
     items: [],
