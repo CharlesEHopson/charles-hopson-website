@@ -276,6 +276,12 @@ function ContactPanel() {
         <span className="contact-icon" aria-hidden="true">✉</span>
         <span>charleshopson98@gmail.com</span>
       </a>
+      <a  href="/resume.pdf"
+          download="CharlesEHopson_Resume.pdf"
+          className="download-resume-button">
+          <span className="contact-icon" aria-hidden="true">↓ </span>
+          Download My Resume Here!
+      </a>
       <a href="tel:+19013301384">
         <span className="contact-icon" aria-hidden="true">⌕</span>
         <span>(901) 330-1384</span>
@@ -285,6 +291,10 @@ function ContactPanel() {
         <span>LinkedIn profile</span>
         <span className="external-mark" aria-hidden="true">↗</span>
       </a>
+      
+
+
+
     </section>
   );
 }
