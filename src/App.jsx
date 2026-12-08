@@ -2,11 +2,27 @@ import { useEffect, useState } from 'react';
 import PersonalPage from './PersonalPage.jsx';
 
 const slides = [
-  { id: 1, label: 'Photo placeholder 01' },
-  { id: 2, label: 'Photo placeholder 02' },
-  { id: 3, label: 'Photo placeholder 03' },
+  {
+    id: 1,
+    label: "Team Photo",
+    image: "/images/Capstone_TigerAI.jpg",
+  },
+  {
+    id: 2,
+    label: "Professional Photo",
+    image: "/images/20261207-203406_Gallery.png",
+  },
+  {
+    id: 3,
+    label: "Artistic Photograph",
+    image: "/images/20161218_Leaf_in_Snow_photo.jpg",
+  },  
+  {
+    id: 4,
+    label: "Artwork Photo",
+    image: "/images/CharlieZetto_Logo_artwork.jpg",
+  },
 ];
-
 const education = [
   {
     degree: 'Bachelor of Computer Science',
@@ -69,6 +85,7 @@ const experience = [
 const skillGroups = [
   { level: 'Known', skills: ['Python','Git', 'GitHub', 'CSS', 'HTML','JavaScript', 'C/C++', 'Ruby', 'React', 'Microsoft Office'] }
 ];
+
 
 function getPageFromHash() {
   const page = window.location.hash.replace('#', '').toLowerCase();
@@ -133,20 +150,23 @@ function PhotoSlideshow() {
 
       <div className="slideshow-frame">
         <div
-          className="photo-placeholder"
+          className="photos"
           role="img"
-          aria-label={`${currentSlide.label}, ready for a personal photo`}
+          aria-label={`${currentSlide.label}, next photo on the way.`}
           key={currentSlide.id}
         >
-          <span className="placeholder-index">0{currentSlide.id}</span>
-          <span className="placeholder-copy">{currentSlide.label}</span>
+            <img
+              src={currentSlide.image}
+              alt={currentSlide.label}
+              className="slideshow-image"
+            />
         </div>
 
         <div className="slideshow-controls">
-          <button className="arrow-button" type="button" onClick={showPrevious} aria-label="Show previous photo placeholder">
+          <button className="arrow-button" type="button" onClick={showPrevious} aria-label="Show previous photo">
             <span aria-hidden="true">←</span>
           </button>
-          <div className="slide-dots" role="group" aria-label="Choose a photo placeholder">
+          <div className="slide-dots" role="group" aria-label="Choose a photo">
             {slides.map((slide, index) => (
               <button
                 className={`slide-dot ${index === activeSlide ? 'is-active' : ''}`}
@@ -158,7 +178,7 @@ function PhotoSlideshow() {
               />
             ))}
           </div>
-          <button className="arrow-button" type="button" onClick={showNext} aria-label="Show next photo placeholder">
+          <button className="arrow-button" type="button" onClick={showNext} aria-label="Show next photo">
             <span aria-hidden="true">→</span>
           </button>
         </div>
@@ -200,7 +220,7 @@ function HomePage() {
         <div className="section-heading destinations-heading">
           <div>
             <p className="eyebrow">Find your way</p>
-            <h2 id="destinations-heading">Explore the site</h2>
+            <h2 id="destinations-heading">So, you want to know more about me . . .</h2>
           </div>
         </div>
 
@@ -229,12 +249,13 @@ function HomePage() {
   );
 }
 
-function ProfilePlaceholder() {
+function Profile() {
   return (
-    <div className="profile-photo-placeholder" role="img" aria-label="Placeholder for a professional profile photo">
-      <div className="profile-photo-mark" aria-hidden="true">CH</div>
-      <span>PROFILE IMAGE</span>
-      <small>Photo placeholder</small>
+    <div className="profile-photo">
+      <img
+        src="/images/20260720_123507.png"
+        alt="My profile picture portrait. I'm wearing formal, professional attire."
+      />
     </div>
   );
 }
@@ -378,7 +399,7 @@ function ProfessionalPage() {
           </div>
         </div>
         <aside className="professional-aside" aria-label="Profile and contact details">
-          <ProfilePlaceholder />
+          <Profile/>
           <ContactPanel />
         </aside>
       </section>
