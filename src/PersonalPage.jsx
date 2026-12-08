@@ -171,7 +171,7 @@ function PhotoSlideshow() {
           <img
             key={currentSlide.id}
             src={currentSlide.image}
-            alt={currentSlide.alt}
+            alt={currentSlide.label}
             className="personal-art-slideshow-image"
           />
         </div>
