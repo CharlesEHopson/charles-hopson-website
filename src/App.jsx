@@ -4,22 +4,27 @@ import PersonalPage from './PersonalPage.jsx';
 const slides = [
   {
     id: 1,
-    label: "Team Photo",
+    label: "Team Photo with Advisor and teammates I made an AI Advising chatbot with.",
     image: "/images/Capstone_TigerAI.jpg",
   },
   {
     id: 2,
-    label: "Professional Photo",
+    label: "Team Photo with teammates I made an AI Advising chatbot with.",
+    image: "/images/Capstone_TigerAI0.jpg",
+  },  
+  {
+    id: 3,
+    label: "Professional Photo in formal attire. Black suit, red bow tie.",
     image: "/images/20261207-203406_Gallery.png",
   },
   {
-    id: 3,
-    label: "Artistic Photograph",
+    id: 4,
+    label: "Artistic Photograph close-up of some leaves under snow and a wire.",
     image: "/images/20161218_Leaf_in_Snow_photo.jpg",
   },  
   {
-    id: 4,
-    label: "Artwork Photo",
+    id: 5,
+    label: "My artist alias Charlie Zetto (or CZ) drawn in a hybrid of different patterns.",
     image: "/images/CharlieZetto_Logo_artwork.jpg",
   },
 ];

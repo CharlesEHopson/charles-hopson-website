@@ -1,6 +1,64 @@
 import { useMemo, useState } from 'react';
 import './personal-page.css';
 
+const artSlides = [
+  {
+    id: 1,
+    label: "My artist alias Charlie Zetto (or CZ) drawn in a hybrid of different patterns.",
+    image: "/images/CharlieZetto_Logo_artwork.jpg",
+  },
+  {
+    id: 2,
+    label: "Undermining Data, angular pieces displaying watching eyes exclusively with cut paper.",
+    image: "/images/20161212_UnderminingData.jpg",
+  },
+  {
+    id: 3,
+    label: "Dawning Monstrosity, a vibrantly colored dawn rises over colorful clouds from a planetlike creature's cavern. ",
+    image: "/images/Dawning_Monstrosity.jpg",
+  },    
+  {
+    id: 4,
+    label: "Evening Silhouettes, 4 different silhouettes of utility poles and trees with the sky as a backdrop of watercolor gradients.",
+    image: "/images/20170829_Evening_Silhouettes.jpg",
+  },
+  {
+    id: 5,
+    label: "Colorful Silo, an abstract piece. Looks like a big round ball fractured with different colors on every shard. Clouds above are blocky.",
+    image: "/images/20161212_ColorfulSilo.jpg",
+  },  
+  {
+    id: 6,
+    label: "Stippling, just a big sphere I drew exclusively using dots instead of lines.",
+    image: "/images/20201112_Stippling_practice.jpg",
+  },  
+  {
+    id: 7,
+    label: "Downpour, bulky storm clouds are watercolor painted like a rainbow and colored rain falls on the wet land over a small person with an umbrella.",
+    image: "/images/20201112_Downpour_watercolors.jpg",
+  },  
+  {
+    id: 8,
+    label: "I sketched eyes.",
+    image: "/images/20240608_Eyes_sketches.jpg",
+  },  
+  {
+    id: 9,
+    label: "I sketched a woman with makeup and darkhair in a top bun.",
+    image: "/images/20240625_Person_sketch.jpg",
+  },  
+  {
+    id: 10,
+    label: "Artistic Photograph close-up of some leaves under snow and a wire.",
+    image: "/images/20161218_Leaf_in_Snow_photo.jpg",
+  },  
+  {
+    id: 11,
+    label: "I was very proud of the Snowman I built.",
+    image: "/images/20250110_Snowman_yay.jpg",
+  },
+];
+
 const favoriteGroups = [
   {
     id: 'anime',
@@ -60,7 +118,7 @@ const favoriteGroups = [
     id: 'visual-art',
     category: 'Visual Art',
     items: [],
-    note: 'Gallery placeholders for drawings and photography. Artwork can be added later.',
+    note: 'Gallery for drawings and photography.',
     gallery: true,
   },
   {
@@ -88,6 +146,74 @@ const sectionDescriptions = {
       'A space for creative projects, works in progress, and ideas for future projects. Details will be added as they take shape.',
   },
 };
+
+
+function PhotoSlideshow() {
+  const [activeSlide, setActiveSlide] = useState(0);
+  const currentSlide = artSlides[activeSlide];
+
+  const showPrevious = () => {
+    setActiveSlide(
+      (current) => (current - 1 + artSlides.length) % artSlides.length
+    );
+  };
+
+  const showNext = () => {
+    setActiveSlide(
+      (current) => (current + 1) % artSlides.length
+    );
+  };
+
+  return (
+    <div className="personal-art-slideshow">
+      <div className="personal-art-slideshow-frame">
+        <div className="personal-art-image-viewport">
+          <img
+            key={currentSlide.id}
+            src={currentSlide.image}
+            alt={currentSlide.alt}
+            className="personal-art-slideshow-image"
+          />
+        </div>
+
+        <div className="personal-art-slideshow-controls">
+          <button
+            className="arrow-button"
+            type="button"
+            onClick={showPrevious}
+            aria-label="Show previous artwork"
+          >
+            ←
+          </button>
+
+          <div className="slide-dots" role="group" aria-label="Choose artwork">
+            {artSlides.map((slide, index) => (
+              <button
+                key={slide.id}
+                className={`slide-dot ${
+                  index === activeSlide ? "is-active" : ""
+                }`}
+                type="button"
+                onClick={() => setActiveSlide(index)}
+                aria-label={`Show ${slide.label.toLowerCase()}`}
+                aria-pressed={index === activeSlide}
+              />
+            ))}
+          </div>
+
+          <button
+            className="arrow-button"
+            type="button"
+            onClick={showNext}
+            aria-label="Show next artwork"
+          >
+            →
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function FavoriteThingsTable({ filter, sortAlphabetically }) {
   const visibleGroups = useMemo(() => {
@@ -148,23 +274,7 @@ function FavoriteThingsTable({ filter, sortAlphabetically }) {
                   </th>
                   <td>
                     {group.gallery ? (
-                      <div className="personal-art-gallery" aria-label="Visual art gallery placeholders">
-                        <div className="personal-art-placeholder" role="img" aria-label="Drawing placeholder">
-                          <span>01</span>
-                          <strong>Drawing</strong>
-                          <small>Gallery placeholder</small>
-                        </div>
-                        <div className="personal-art-placeholder" role="img" aria-label="Photography placeholder">
-                          <span>02</span>
-                          <strong>Photography</strong>
-                          <small>Gallery placeholder</small>
-                        </div>
-                        <div className="personal-art-placeholder" role="img" aria-label="Additional art placeholder">
-                          <span>03</span>
-                          <strong>More art</strong>
-                          <small>Gallery placeholder</small>
-                        </div>
-                      </div>
+                      <PhotoSlideshow />
                     ) : (
                       <ul className="personal-favorite-list">
                         {group.items.map((item) => (
@@ -234,9 +344,6 @@ export default function PersonalPage() {
             <p className="eyebrow">Explore the personal side</p>
             <h2 id="personal-explorer-heading">Choose a section</h2>
           </div>
-          <p className="personal-section-intro">
-            Select what you would like to see, then submit the form to load that section.
-          </p>
         </div>
 
         <form className="personal-selection-form" onSubmit={handleSubmit}>
